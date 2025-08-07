@@ -1,0 +1,51 @@
+<div class="weather-container">
+    <h2>תחזית מזג אוויר</h2>
+  
+    <div class="controls">
+      <label>בחר מדינה:</label>
+      <select [(ngModel)]="selectedCountry" (change)="onCountryChange()">
+        <option *ngFor="let country of countries" [value]="country.name">{{ country.name }}</option>
+      </select>
+  
+      <label>בחר עיר:</label>
+      <select [(ngModel)]="selectedCity">
+        <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+      </select>
+  
+      <label>בחר מספר ימים (1-5):</label>
+      <input type="number" [(ngModel)]="forecastDays" min="1" max="5" />
+  
+      <button (click)="getForecast()">הצג תחזית</button>
+    </div>
+  
+    <div *ngIf="forecast">
+      <h3>תחזית ל-{{ forecastDays }} ימים ב-{{ selectedCity }}</h3>
+  
+      <table>
+        <thead>
+          <tr>
+            <th>יום</th>
+            <th>מצב</th>
+            <th>טמפ (°C)</th>
+            <th>מהירות רוח (קמ"ש)</th>
+            <th>כיוון רוח</th>
+            <th>לחות (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let day of forecastDaysArray; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>
+              {{ forecast.forecast.forecastday[i]?.day?.condition?.text }}
+              <img [src]="forecast.forecast.forecastday[i]?.day?.condition?.icon" alt="icon" />
+            </td>
+            <td>{{ forecast.forecast.forecastday[i]?.day?.avgtemp_c }}</td>
+            <td>{{ forecast.forecast.forecastday[i]?.day?.maxwind_kph }}</td>
+            <td>{{ forecast.forecast.forecastday[i]?.day?.wind_dir }}</td>
+            <td>{{ forecast.forecast.forecastday[i]?.day?.avghumidity }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
